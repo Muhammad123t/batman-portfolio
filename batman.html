@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batman | The Dark Knight</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bat-gold: #f5c518;
+    --bat-dark: #0a0a0a;
+    --bat-grey: #1a1a1a;
+    --bat-mid: #2a2a2a;
+    --bat-light: #cccccc;
+    --bat-red: #8b0000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bat-dark);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* CURSOR */
+  body { cursor: none; }
+  #custom-cursor {
+    width: 20px; height: 20px;
+    border: 2px solid var(--bat-gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    transform: translate(-50%, -50%);
+  }
+  #cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--bat-gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+
+  /* LOADER */
+  #loader {
+    position: fixed; inset: 0;
+    background: #000;
+    z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    animation: loaderFade 0.6s ease 2.8s forwards;
+  }
+  @keyframes loaderFade { to { opacity: 0; pointer-events: none; } }
+
+  .loader-logo svg {
+    width: 150px;
+    animation: loaderPulse 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes loaderPulse {
+    from { transform: scale(0.85); opacity: 0.4; }
+    to   { transform: scale(1.05); opacity: 1; }
+  }
+  .loader-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.6em;
+    color: var(--bat-gold);
+    margin-top: 24px;
+    animation: flicker 0.5s steps(1) infinite;
+  }
+  @keyframes flicker { 50% { opacity: 0.3; } }
+
+  /* NAVBAR */
+  .navbar-bat {
+    position: fixed; top: 0; width: 100%;
+    z-index: 1000;
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  .navbar-bat.scrolled {
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,197,24,0.2);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--bat-gold);
+    text-decoration: none;
+  }
+  .nav-brand svg { width: 36px; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--bat-gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--bat-gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: #000;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(245,197,24,0.07) 0%, transparent 70%),
+      linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+  }
+  .hero-rain {
+    position: absolute; inset: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .rain-drop {
+    position: absolute; top: -20px;
+    width: 1px; background: rgba(245,197,24,0.15);
+    animation: rain linear infinite;
+  }
+  @keyframes rain {
+    to { transform: translateY(110vh); opacity: 0; }
+  }
+  .hero-content {
+    position: relative; text-align: center; z-index: 2;
+    padding: 20px;
+  }
+  .hero-bat-logo {
+    width: 220px; margin: 0 auto 32px;
+    animation: heroBatFloat 4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 40px rgba(245,197,24,0.35));
+  }
+  @keyframes heroBatFloat {
+    from { transform: translateY(-8px); }
+    to   { transform: translateY(8px); filter: drop-shadow(0 0 60px rgba(245,197,24,0.6)); }
+  }
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--bat-gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    color: #fff;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.4s forwards;
+  }
+  .hero-title span { color: var(--bat-gold); }
+  .hero-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    letter-spacing: 0.3em;
+    color: #888;
+    text-transform: uppercase;
+    margin-top: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.6s forwards;
+  }
+  .hero-btns {
+    margin-top: 40px;
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.8s forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .btn-bat {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    border: 1px solid var(--bat-gold);
+    color: var(--bat-gold);
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+  }
+  .btn-bat::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--bat-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+    z-index: -1;
+  }
+  .btn-bat:hover { color: #000; }
+  .btn-bat:hover::before { transform: scaleX(1); }
+  .btn-bat-solid {
+    background: var(--bat-gold);
+    color: #000;
+    border-color: var(--bat-gold);
+  }
+  .btn-bat-solid::before { background: #fff; }
+
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: #555;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 4.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(180deg, var(--bat-gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* QUOTE STRIP */
+  .quote-strip {
+    background: var(--bat-gold);
+    color: #000;
+    padding: 16px 40px;
+    overflow: hidden;
+    position: relative;
+  }
+  .quote-ticker {
+    display: flex; gap: 60px;
+    white-space: nowrap;
+    animation: ticker 25s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS COMMON */
+  section { padding: 100px 0; }
+  .section-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--bat-gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .gold-line {
+    width: 60px; height: 2px;
+    background: var(--bat-gold);
+    margin-bottom: 32px;
+  }
+
+  /* ABOUT */
+  .about-section { background: var(--bat-grey); }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%;
+    filter: grayscale(40%) contrast(1.1);
+    border: 1px solid rgba(245,197,24,0.2);
+  }
+  .about-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(245,197,24,0.08), transparent 60%);
+  }
+  .about-logo-stamp {
+    position: absolute; bottom: 20px; right: 20px;
+    opacity: 0.18;
+    width: 120px;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--bat-dark);
+    border: 1px solid rgba(245,197,24,0.15);
+    padding: 24px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover {
+    border-color: var(--bat-gold);
+    transform: translateY(-4px);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--bat-gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ARSENAL */
+  .arsenal-section { background: var(--bat-dark); }
+  .weapon-card {
+    background: var(--bat-grey);
+    border: 1px solid rgba(245,197,24,0.1);
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    height: 100%;
+  }
+  .weapon-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--bat-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .weapon-card:hover { border-color: rgba(245,197,24,0.4); transform: translateY(-6px); }
+  .weapon-card:hover::before { transform: scaleX(1); }
+  .weapon-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .weapon-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--bat-gold);
+    margin-bottom: 8px;
+  }
+  .weapon-desc {
+    font-size: 0.9rem;
+    color: #888;
+    line-height: 1.7;
+  }
+  .weapon-num {
+    position: absolute; top: 20px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(245,197,24,0.06);
+    line-height: 1;
+  }
+
+  /* TIMELINE */
+  .timeline-section { background: var(--bat-grey); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 1px; background: rgba(245,197,24,0.2);
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: flex; align-items: flex-start;
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+  .timeline-content {
+    width: calc(50% - 40px);
+    background: var(--bat-dark);
+    border: 1px solid rgba(245,197,24,0.1);
+    padding: 24px;
+    transition: border-color 0.3s;
+  }
+  .timeline-content:hover { border-color: rgba(245,197,24,0.4); }
+  .timeline-dot {
+    position: absolute; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height: 14px;
+    background: var(--bat-gold);
+    border-radius: 50%;
+    border: 3px solid var(--bat-dark);
+    z-index: 2;
+    margin-top: 8px;
+  }
+  .timeline-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--bat-gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .timeline-event {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #eee;
+    margin-bottom: 8px;
+  }
+  .timeline-desc { font-size: 0.875rem; color: #888; line-height: 1.7; }
+
+  /* VILLAINS */
+  .villains-section { background: var(--bat-dark); }
+  .villain-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(245,197,24,0.1);
+    transition: border-color 0.4s;
+  }
+  .villain-card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    filter: grayscale(60%) contrast(1.1);
+    transition: filter 0.5s, transform 0.5s;
+    display: block;
+  }
+  .villain-card:hover img {
+    filter: grayscale(0%) contrast(1.15);
+    transform: scale(1.05);
+  }
+  .villain-card:hover { border-color: var(--bat-gold); }
+  .villain-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.92) 100%);
+    padding: 24px;
+    display: flex; align-items: flex-end;
+  }
+  .villain-info {}
+  .villain-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    line-height: 1;
+  }
+  .villain-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--bat-gold);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* QUOTE HERO */
+  .quote-section {
+    background: var(--bat-dark);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0;
+  }
+  .quote-bg-logo {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    opacity: 0.03;
+    pointer-events: none;
+  }
+  .big-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: #fff;
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .big-quote em {
+    font-style: normal;
+    color: var(--bat-gold);
+  }
+  .quote-source {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: #555;
+    text-transform: uppercase;
+    margin-top: 24px;
+    position: relative; z-index: 2;
+  }
+
+  /* MOVIES GRID */
+  .movies-section { background: var(--bat-grey); }
+  .movie-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(245,197,24,0.1);
+    aspect-ratio: 2/3;
+    cursor: pointer;
+    transition: border-color 0.4s, transform 0.4s;
+  }
+  .movie-card:hover {
+    border-color: var(--bat-gold);
+    transform: scale(1.02);
+    z-index: 10;
+  }
+  .movie-poster {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(50%);
+    transition: filter 0.5s;
+  }
+  .movie-card:hover .movie-poster { filter: grayscale(0%); }
+  .movie-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.95) 100%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+  .movie-year {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--bat-gold);
+    text-transform: uppercase;
+  }
+  .movie-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin-top: 4px;
+  }
+
+  /* CODE SHOWCASE */
+  .code-section { background: #0d0d0d; }
+  .code-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(245,197,24,0.2); margin-bottom: 0; }
+  .code-tab {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: #666;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.3s;
+  }
+  .code-tab.active { color: var(--bat-gold); border-bottom-color: var(--bat-gold); }
+  .code-box {
+    background: #111;
+    border: 1px solid rgba(245,197,24,0.1);
+    border-top: none;
+    padding: 28px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .code-panel { display: none; }
+  .code-panel.active { display: block; }
+  .c-keyword { color: #c084fc; }
+  .c-string  { color: #34d399; }
+  .c-comment { color: #666; font-style: italic; }
+  .c-var     { color: #60a5fa; }
+  .c-prop    { color: #fbbf24; }
+  .c-fn      { color: #f472b6; }
+  .c-tag     { color: #f87171; }
+  .c-attr    { color: #fbbf24; }
+  .c-val     { color: #86efac; }
+  .c-num     { color: #fb923c; }
+
+  /* CONTACT / FOOTER */
+  .contact-section {
+    background: #000;
+    border-top: 1px solid rgba(245,197,24,0.15);
+    padding: 100px 0 0;
+  }
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .contact-title span { color: var(--bat-gold); }
+  .input-bat {
+    background: transparent;
+    border: 1px solid rgba(245,197,24,0.2);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    padding: 14px 18px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.3s;
+    margin-bottom: 16px;
+  }
+  .input-bat:focus { border-color: var(--bat-gold); }
+  .input-bat::placeholder { color: #555; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(245,197,24,0.08);
+    margin-top: 80px;
+    padding: 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: #444;
+    text-transform: uppercase;
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: #444;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--bat-gold); }
+
+  /* PARALLAX CONTAINER */
+  .parallax-wrap { position: relative; overflow: hidden; }
+
+  /* GLITCH TEXT */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--bat-gold);
+  }
+  .glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--bat-red);
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch1 3s infinite linear;
+  }
+  .glitch::after {
+    left: -2px;
+    text-shadow: 2px 0 #00f;
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch2 3s infinite linear;
+  }
+  @keyframes glitch1 {
+    0%   { clip: rect(132px,900px,0,0); }
+    10%  { clip: rect(20px,900px,40px,0); }
+    20%  { clip: rect(60px,900px,80px,0); }
+    30%  { clip: rect(0px,900px,0px,0); }
+    40%  { clip: rect(90px,900px,110px,0); }
+    50%  { clip: rect(0px,900px,0px,0); }
+    60%  { clip: rect(30px,900px,50px,0); }
+    70%  { clip: rect(70px,900px,90px,0); }
+    80%  { clip: rect(0px,900px,0px,0); }
+    90%  { clip: rect(50px,900px,70px,0); }
+    100% { clip: rect(0px,900px,0px,0); }
+  }
+  @keyframes glitch2 {
+    0%   { clip: rect(0px,900px,0px,0); }
+    10%  { clip: rect(70px,900px,90px,0); }
+    20%  { clip: rect(0px,900px,0px,0); }
+    30%  { clip: rect(40px,900px,60px,0); }
+    40%  { clip: rect(0px,900px,0px,0); }
+    50%  { clip: rect(20px,900px,40px,0); }
+    60%  { clip: rect(0px,900px,0px,0); }
+    70%  { clip: rect(80px,900px,100px,0); }
+    80%  { clip: rect(10px,900px,30px,0); }
+    90%  { clip: rect(0px,900px,0px,0); }
+    100% { clip: rect(60px,900px,80px,0); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .navbar-bat { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .timeline::before { left: 20px; }
+    .timeline-item { flex-direction: column !important; padding-left: 50px; }
+    .timeline-content { width: 100%; }
+    .timeline-dot { left: 20px; }
+    .hero-bat-logo { width: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="custom-cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">
+    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#f5c518" d="M100 10 C80 10 60 25 55 40 C45 35 30 38 20 50 C30 50 38 55 40 65
+        C25 65 12 75 10 90 C25 80 45 78 55 85 C60 95 75 100 100 100
+        C125 100 140 95 145 85 C155 78 175 80 190 90
+        C188 75 175 65 160 65 C162 55 170 50 180 50
+        C170 38 155 35 145 40 C140 25 120 10 100 10Z"/>
+    </svg>
+  </div>
+  <div class="loader-text">Initializing Dark Knight Protocol</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-bat" id="navbar">
+  <a href="#" class="nav-brand">
+    <svg viewBox="0 0 60 36" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5
+        C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30
+        C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27
+        C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15
+        C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/>
+    </svg>
+    Batman
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Origin</a></li>
+    <li><a href="#arsenal">Arsenal</a></li>
+    <li><a href="#timeline">Legacy</a></li>
+    <li><a href="#villains">Rogues</a></li>
+    <li><a href="#films">Films</a></li>
+    <li><a href="#code">Code</a></li>
+    <li><a href="#contact">Signal</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-rain" id="rain"></div>
+
+  <div class="hero-content">
+    <div class="hero-bat-logo">
+      <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#f5c518" d="M150 15 C120 15 90 37.5 82.5 60 C67.5 52.5 45 57 30 75
+          C45 75 57 82.5 60 97.5 C37.5 97.5 18 112.5 15 135
+          C37.5 120 67.5 117 82.5 127.5 C90 142.5 112.5 150 150 150
+          C187.5 150 210 142.5 217.5 127.5 C232.5 117 262.5 120 285 135
+          C282 112.5 262.5 97.5 240 97.5 C243 82.5 255 75 270 75
+          C255 57 232.5 52.5 217.5 60 C210 37.5 180 15 150 15Z"/>
+      </svg>
+    </div>
+    <div class="hero-eyebrow">Gotham City — Est. 1939</div>
+    <h1 class="hero-title">The <span>Dark</span><br>Knight</h1>
+    <p class="hero-subtitle">Vengeance. Justice. Fear.</p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-bat">Discover Origin</a>
+      <a href="#films" class="btn-bat btn-bat-solid">View Films</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- QUOTE TICKER -->
+<div class="quote-strip">
+  <div class="quote-ticker" id="ticker">
+    <span>I Am Batman</span>
+    <span>•</span>
+    <span>Darkness Is My Ally</span>
+    <span>•</span>
+    <span>Fear The Night</span>
+    <span>•</span>
+    <span>Justice Has No Limits</span>
+    <span>•</span>
+    <span>Gotham's Guardian</span>
+    <span>•</span>
+    <span>The Dark Knight Rises</span>
+    <span>•</span>
+    <span>No Man's Land</span>
+    <span>•</span>
+    <span>I Am Batman</span>
+    <span>•</span>
+    <span>Darkness Is My Ally</span>
+    <span>•</span>
+    <span>Fear The Night</span>
+    <span>•</span>
+    <span>Justice Has No Limits</span>
+    <span>•</span>
+    <span>Gotham's Guardian</span>
+    <span>•</span>
+    <span>The Dark Knight Rises</span>
+    <span>•</span>
+    <span>No Man's Land</span>
+    <span>•</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <div class="about-img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Batman_sihouette.svg/640px-Batman_sihouette.svg.png"
+               alt="Batman silhouette" style="filter:invert(1) sepia(1) saturate(2) hue-rotate(5deg) grayscale(0.4);">
+          <div class="about-img-overlay"></div>
+          <div class="about-logo-stamp">
+            <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#f5c518" d="M100 10 C80 10 60 25 55 40 C45 35 30 38 20 50 C30 50 38 55 40 65
+                C25 65 12 75 10 90 C25 80 45 78 55 85 C60 95 75 100 100 100
+                C125 100 140 95 145 85 C155 78 175 80 190 90
+                C188 75 175 65 160 65 C162 55 170 50 180 50
+                C170 38 155 35 145 40 C140 25 120 10 100 10Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="reveal reveal-delay-1">
+          <p class="section-eyebrow">The Man Behind the Mask</p>
+          <h2 class="section-title glitch" data-text="Bruce Wayne">Bruce Wayne</h2>
+          <div class="gold-line"></div>
+          <p class="about-text">
+            Billionaire. Philanthropist. Orphan. On the night his parents were murdered in Crime Alley, Bruce Wayne made a vow — that no one in Gotham would ever suffer at the hands of criminals again. He trained his body and mind to perfection, harnessing fear itself as his greatest weapon.
+          </p>
+          <p class="about-text">
+            Operating from the shadows of a corrupt city, he became something more than human. A symbol. A Dark Knight who strikes terror into the hearts of the guilty and protects the innocent from the abyss.
+          </p>
+        </div>
+        <div class="row g-3 mt-2">
+          <div class="col-4 reveal reveal-delay-1">
+            <div class="stat-card">
+              <div class="stat-num">85+</div>
+              <div class="stat-label">Years of Legacy</div>
+            </div>
+          </div>
+          <div class="col-4 reveal reveal-delay-2">
+            <div class="stat-card">
+              <div class="stat-num">127</div>
+              <div class="stat-label">Martial Arts</div>
+            </div>
+          </div>
+          <div class="col-4 reveal reveal-delay-3">
+            <div class="stat-card">
+              <div class="stat-num">∞</div>
+              <div class="stat-label">Determination</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG QUOTE -->
+<section class="quote-section">
+  <svg class="quote-bg-logo" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#f5c518" d="M150 15 C120 15 90 37.5 82.5 60 C67.5 52.5 45 57 30 75
+      C45 75 57 82.5 60 97.5 C37.5 97.5 18 112.5 15 135
+      C37.5 120 67.5 117 82.5 127.5 C90 142.5 112.5 150 150 150
+      C187.5 150 210 142.5 217.5 127.5 C232.5 117 262.5 120 285 135
+      C282 112.5 262.5 97.5 240 97.5 C243 82.5 255 75 270 75
+      C255 57 232.5 52.5 217.5 60 C210 37.5 180 15 150 15Z"/>
+  </svg>
+  <div class="container">
+    <p class="big-quote reveal">"It's not who I am underneath, but <em>what I do</em> that defines me."</p>
+    <p class="quote-source reveal reveal-delay-1">— Batman, The Dark Knight (2008)</p>
+  </div>
+</section>
+
+<!-- ARSENAL -->
+<section class="arsenal-section" id="arsenal">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">Weapons & Technology</p>
+      <h2 class="section-title">The <span style="color:var(--bat-gold)">Arsenal</span></h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="weapon-card">
+          <span class="weapon-num">01</span>
+          <span class="weapon-icon">🦇</span>
+          <div class="weapon-name">Batarang</div>
+          <p class="weapon-desc">Precision-engineered bat-shaped throwing weapon. Aerodynamically perfected to return to the thrower. Available in standard, explosive, and electrical variants.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="weapon-card">
+          <span class="weapon-num">02</span>
+          <span class="weapon-icon">🚗</span>
+          <div class="weapon-name">Batmobile</div>
+          <p class="weapon-desc">Armored assault vehicle capable of speeds exceeding 200 mph. Features jet propulsion, EMP shielding, and autonomous AI navigation protocols.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+        <div class="weapon-card">
+          <span class="weapon-num">03</span>
+          <span class="weapon-icon">🔭</span>
+          <div class="weapon-name">Cowl HUD</div>
+          <p class="weapon-desc">Advanced heads-up display with night vision, thermal imaging, facial recognition, and real-time tactical mapping of Gotham's streets.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="weapon-card">
+          <span class="weapon-num">04</span>
+          <span class="weapon-icon">🪝</span>
+          <div class="weapon-name">Grapnel Gun</div>
+          <p class="weapon-desc">High-tensile monofilament grapple launcher enabling vertical ascent at 3 seconds per 100 feet. Essential for rooftop pursuit and escape.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="weapon-card">
+          <span class="weapon-num">05</span>
+          <span class="weapon-icon">💻</span>
+          <div class="weapon-name">Batcomputer</div>
+          <p class="weapon-desc">The world's most advanced crime analysis AI, housed beneath Wayne Manor. Real-time feeds from 40,000+ CCTV nodes across Gotham's five boroughs.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+        <div class="weapon-card">
+          <span class="weapon-num">06</span>
+          <span class="weapon-icon">🧪</span>
+          <div class="weapon-name">Utility Belt</div>
+          <p class="weapon-desc">Contains 27 compartments housing explosives, gas pellets, rebreathers, lock picks, and forensic tools. Titanium alloy construction with magnetic seal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">80+ Years of History</p>
+      <h2 class="section-title">The <span style="color:var(--bat-gold)">Legacy</span></h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">1939</div>
+          <div class="timeline-event">The First Appearance</div>
+          <p class="timeline-desc">Batman debuts in Detective Comics #27 by Bob Kane and Bill Finger. Gotham's protector is born.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">1966</div>
+          <div class="timeline-event">The TV Era</div>
+          <p class="timeline-desc">Adam West brings Batman to television. "POW!" "ZAP!" — the campy classic era captures a generation.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">1989</div>
+          <div class="timeline-event">Tim Burton's Batman</div>
+          <p class="timeline-desc">Michael Keaton dons the cowl in Tim Burton's gothic masterpiece. "I'm Batman." — cinema changed forever.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2005</div>
+          <div class="timeline-event">Batman Begins</div>
+          <p class="timeline-desc">Christopher Nolan reinvents the myth. Christian Bale's gritty, grounded Batman redefines superhero cinema.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2008</div>
+          <div class="timeline-event">The Dark Knight</div>
+          <p class="timeline-desc">Heath Ledger's Joker. The greatest superhero film ever made. A cultural milestone that transcended the genre.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-event">The Batman</div>
+          <p class="timeline-desc">Robert Pattinson as a raw, brooding Dark Knight in Matt Reeves' neo-noir psychological thriller.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VILLAINS -->
+<section class="villains-section" id="villains">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">Gotham's Most Wanted</p>
+      <h2 class="section-title">The <span style="color:var(--bat-gold)">Rogues Gallery</span></h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="villain-card">
+          <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1a0a1a,#0d0a1a);display:flex;align-items:center;justify-content:center;font-size:3rem;">🃏</div>
+          <div class="villain-overlay">
+            <div class="villain-info">
+              <div class="villain-name">Joker</div>
+              <div class="villain-title">Clown Prince</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
+        <div class="villain-card">
+          <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#0a1a2a,#0d1a0d);display:flex;align-items:center;justify-content:center;font-size:3rem;">🐧</div>
+          <div class="villain-overlay">
+            <div class="villain-info">
+              <div class="villain-name">Penguin</div>
+              <div class="villain-title">The Cobblepot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
+        <div class="villain-card">
+          <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1a0a0a,#2a0a0a);display:flex;align-items:center;justify-content:center;font-size:3rem;">🌹</div>
+          <div class="villain-overlay">
+            <div class="villain-info">
+              <div class="villain-name">Poison Ivy</div>
+              <div class="villain-title">Eco-Terrorist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="villain-card">
+          <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#0a1a1a,#0a0a1a);display:flex;align-items:center;justify-content:center;font-size:3rem;">❓</div>
+          <div class="villain-overlay">
+            <div class="villain-info">
+              <div class="villain-name">Riddler</div>
+              <div class="villain-title">The Enigma</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
+        <div class="villain-card">
+          <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1a1a0a,#1a0a0a);display:flex;align-items:center;justify-content:center;font-size:3rem;">🦅</div>
+          <div class="villain-overlay">
+            <div class="villain-info">
+              <div class="villain-name">Ra's al Ghul</div>
+              <div class="villain-title">Demon's Head</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
+        <div class="villain-card">
+          <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#0a0a1a,#1a0a2a);display:flex;align-items:center;justify-content:center;font-size:3rem;">💊</div>
+          <div class="villain-overlay">
+            <div class="villain-info">
+              <div class="villain-name">Bane</div>
+              <div class="villain-title">The Mask</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section class="movies-section" id="films">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">On The Silver Screen</p>
+      <h2 class="section-title"><span style="color:var(--bat-gold)">Batman</span> Films</h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="movie-card">
+          <div style="width:100%;height:100%;background:linear-gradient(180deg,#1a0a00,#0a0a0a);display:flex;align-items:center;justify-content:center;position:relative;">
+            <svg viewBox="0 0 60 36" style="width:60px;opacity:0.6;" xmlns="http://www.w3.org/2000/svg"><path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5 C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30 C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27 C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15 C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/></svg>
+          </div>
+          <div class="movie-overlay">
+            <div class="movie-year">1989</div>
+            <div class="movie-title">Batman</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
+        <div class="movie-card">
+          <div style="width:100%;height:100%;background:linear-gradient(180deg,#001a10,#0a0a0a);display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 60 36" style="width:60px;opacity:0.6;" xmlns="http://www.w3.org/2000/svg"><path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5 C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30 C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27 C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15 C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/></svg>
+          </div>
+          <div class="movie-overlay">
+            <div class="movie-year">1992</div>
+            <div class="movie-title">Batman Returns</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
+        <div class="movie-card">
+          <div style="width:100%;height:100%;background:linear-gradient(180deg,#1a1000,#0a0a0a);display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 60 36" style="width:60px;opacity:0.6;" xmlns="http://www.w3.org/2000/svg"><path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5 C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30 C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27 C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15 C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/></svg>
+          </div>
+          <div class="movie-overlay">
+            <div class="movie-year">2005</div>
+            <div class="movie-title">Batman Begins</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-1">
+        <div class="movie-card">
+          <div style="width:100%;height:100%;background:linear-gradient(180deg,#1a0a00,#0a0a0a);display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 60 36" style="width:60px;opacity:0.6;" xmlns="http://www.w3.org/2000/svg"><path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5 C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30 C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27 C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15 C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/></svg>
+          </div>
+          <div class="movie-overlay">
+            <div class="movie-year">2008</div>
+            <div class="movie-title">The Dark Knight</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-2">
+        <div class="movie-card">
+          <div style="width:100%;height:100%;background:linear-gradient(180deg,#001a1a,#0a0a0a);display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 60 36" style="width:60px;opacity:0.6;" xmlns="http://www.w3.org/2000/svg"><path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5 C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30 C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27 C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15 C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/></svg>
+          </div>
+          <div class="movie-overlay">
+            <div class="movie-year">2012</div>
+            <div class="movie-title">Dark Knight Rises</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 reveal reveal-delay-3">
+        <div class="movie-card">
+          <div style="width:100%;height:100%;background:linear-gradient(180deg,#1a001a,#0a0a0a);display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 60 36" style="width:60px;opacity:0.6;" xmlns="http://www.w3.org/2000/svg"><path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5 C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30 C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27 C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15 C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/></svg>
+          </div>
+          <div class="movie-overlay">
+            <div class="movie-year">2022</div>
+            <div class="movie-title">The Batman</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE SHOWCASE -->
+<section class="code-section" id="code">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-eyebrow">Built with Modern Web Tech</p>
+      <h2 class="section-title">The <span style="color:var(--bat-gold)">Code</span></h2>
+      <div class="gold-line mx-auto"></div>
+    </div>
+    <div class="reveal">
+      <div class="code-tabs">
+        <button class="code-tab active" onclick="switchTab('html')">HTML</button>
+        <button class="code-tab" onclick="switchTab('css')">CSS</button>
+        <button class="code-tab" onclick="switchTab('js')">JavaScript</button>
+        <button class="code-tab" onclick="switchTab('react')">React</button>
+        <button class="code-tab" onclick="switchTab('node')">Node.js</button>
+        <button class="code-tab" onclick="switchTab('bootstrap')">Bootstrap</button>
+      </div>
+      <div class="code-box">
+
+        <div class="code-panel active" id="panel-html">
+<span class="c-comment">&lt;!-- Batman Hero Section --&gt;</span>
+<br><span class="c-tag">&lt;section</span> <span class="c-attr">class</span>=<span class="c-val">"hero"</span><span class="c-tag">&gt;</span>
+<br>  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"hero-bg"</span><span class="c-tag">&gt;&lt;/div&gt;</span>
+<br>  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"hero-content"</span><span class="c-tag">&gt;</span>
+<br>    <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"bat-logo"</span><span class="c-tag">&gt;</span>
+<br>      <span class="c-tag">&lt;svg</span> <span class="c-attr">viewBox</span>=<span class="c-val">"0 0 300 180"</span><span class="c-tag">&gt;</span>
+<br>        <span class="c-tag">&lt;path</span> <span class="c-attr">fill</span>=<span class="c-val">"#f5c518"</span> <span class="c-attr">d</span>=<span class="c-val">"M150 15 C120..."</span><span class="c-tag">/&gt;</span>
+<br>      <span class="c-tag">&lt;/svg&gt;</span>
+<br>    <span class="c-tag">&lt;/div&gt;</span>
+<br>    <span class="c-tag">&lt;h1</span> <span class="c-attr">class</span>=<span class="c-val">"hero-title"</span><span class="c-tag">&gt;</span>
+<br>      The <span class="c-tag">&lt;span&gt;</span>Dark<span class="c-tag">&lt;/span&gt;</span> Knight
+<br>    <span class="c-tag">&lt;/h1&gt;</span>
+<br>    <span class="c-tag">&lt;a</span> <span class="c-attr">href</span>=<span class="c-val">"#about"</span> <span class="c-attr">class</span>=<span class="c-val">"btn-bat"</span><span class="c-tag">&gt;</span>Discover<span class="c-tag">&lt;/a&gt;</span>
+<br>  <span class="c-tag">&lt;/div&gt;</span>
+<br><span class="c-tag">&lt;/section&gt;</span>
+        </div>
+
+        <div class="code-panel" id="panel-css">
+<span class="c-comment">/* Batman Design System */</span>
+<br><span class="c-tag">:root</span> {
+<br>  <span class="c-prop">--bat-gold</span>: <span class="c-val">#f5c518</span>;
+<br>  <span class="c-prop">--bat-dark</span>: <span class="c-val">#0a0a0a</span>;
+<br>  <span class="c-prop">--bat-grey</span>: <span class="c-val">#1a1a1a</span>;
+<br>}
+<br>
+<br><span class="c-tag">.hero-bat-logo</span> {
+<br>  <span class="c-prop">animation</span>: <span class="c-val">heroBatFloat 4s ease-in-out infinite alternate</span>;
+<br>  <span class="c-prop">filter</span>: <span class="c-val">drop-shadow(0 0 40px rgba(245,197,24,0.35))</span>;
+<br>}
+<br>
+<br><span class="c-tag">@keyframes</span> <span class="c-fn">heroBatFloat</span> {
+<br>  <span class="c-prop">from</span> { <span class="c-prop">transform</span>: <span class="c-val">translateY(-8px)</span>; }
+<br>  <span class="c-prop">to</span>   { <span class="c-prop">transform</span>: <span class="c-val">translateY(8px)</span>; }
+<br>}
+<br>
+<br><span class="c-tag">.glitch::before</span> {
+<br>  <span class="c-prop">content</span>: <span class="c-fn">attr</span>(<span class="c-val">data-text</span>);
+<br>  <span class="c-prop">animation</span>: <span class="c-val">glitch1 3s infinite linear</span>;
+<br>  <span class="c-prop">color</span>: <span class="c-val">var(--bat-gold)</span>;
+<br>}
+        </div>
+
+        <div class="code-panel" id="panel-js">
+<span class="c-comment">// Scroll Reveal Observer</span>
+<br><span class="c-keyword">const</span> <span class="c-var">observer</span> = <span class="c-keyword">new</span> <span class="c-fn">IntersectionObserver</span>((entries) => {
+<br>  entries.<span class="c-fn">forEach</span>(entry => {
+<br>    <span class="c-keyword">if</span> (entry.isIntersecting) {
+<br>      entry.target.classList.<span class="c-fn">add</span>(<span class="c-string">'visible'</span>);
+<br>    }
+<br>  });
+<br>}, { threshold: <span class="c-num">0.15</span> });
+<br>
+<br>document.<span class="c-fn">querySelectorAll</span>(<span class="c-string">'.reveal'</span>).<span class="c-fn">forEach</span>(el => {
+<br>  observer.<span class="c-fn">observe</span>(el);
+<br>});
+<br>
+<br><span class="c-comment">// Rain Effect Generator</span>
+<br><span class="c-keyword">function</span> <span class="c-fn">createRain</span>() {
+<br>  <span class="c-keyword">const</span> <span class="c-var">rain</span> = document.<span class="c-fn">getElementById</span>(<span class="c-string">'rain'</span>);
+<br>  <span class="c-keyword">for</span> (<span class="c-keyword">let</span> <span class="c-var">i</span> = <span class="c-num">0</span>; i &lt; <span class="c-num">60</span>; i++) {
+<br>    <span class="c-keyword">const</span> <span class="c-var">drop</span> = document.<span class="c-fn">createElement</span>(<span class="c-string">'div'</span>);
+<br>    drop.className = <span class="c-string">'rain-drop'</span>;
+<br>    drop.style.left = Math.<span class="c-fn">random</span>() * <span class="c-num">100</span> + <span class="c-string">'%'</span>;
+<br>    drop.style.height = (Math.<span class="c-fn">random</span>() * <span class="c-num">80</span> + <span class="c-num">40</span>) + <span class="c-string">'px'</span>;
+<br>    drop.style.animationDuration = (Math.<span class="c-fn">random</span>() * <span class="c-num">2</span> + <span class="c-num">1</span>) + <span class="c-string">'s'</span>;
+<br>    drop.style.animationDelay = Math.<span class="c-fn">random</span>() * <span class="c-num">3</span> + <span class="c-string">'s'</span>;
+<br>    rain.<span class="c-fn">appendChild</span>(drop);
+<br>  }
+<br>}
+        </div>
+
+        <div class="code-panel" id="panel-react">
+<span class="c-keyword">import</span> React, { useState, useEffect } <span class="c-keyword">from</span> <span class="c-string">'react'</span>;
+<br>
+<br><span class="c-keyword">const</span> <span class="c-fn">BatmanCard</span> = ({ name, power, description }) => {
+<br>  <span class="c-keyword">const</span> [hovered, setHovered] = <span class="c-fn">useState</span>(<span class="c-keyword">false</span>);
+<br>
+<br>  <span class="c-keyword">return</span> (
+<br>    &lt;<span class="c-tag">div</span>
+<br>      className={<span class="c-string">`weapon-card ${hovered ? 'active' : ''}`</span>}
+<br>      onMouseEnter={() => <span class="c-fn">setHovered</span>(<span class="c-keyword">true</span>)}
+<br>      onMouseLeave={() => <span class="c-fn">setHovered</span>(<span class="c-keyword">false</span>)}
+<br>    &gt;
+<br>      &lt;<span class="c-tag">h3</span> className=<span class="c-string">"weapon-name"</span>&gt;{name}&lt;/<span class="c-tag">h3</span>&gt;
+<br>      &lt;<span class="c-tag">div</span> className=<span class="c-string">"power-bar"</span>
+<br>        style={{ width: hovered ? power + <span class="c-string">'%'</span> : <span class="c-string">'0%'</span> }}
+<br>      /&gt;
+<br>      &lt;<span class="c-tag">p</span>&gt;{description}&lt;/<span class="c-tag">p</span>&gt;
+<br>    &lt;/<span class="c-tag">div</span>&gt;
+<br>  );
+<br>};
+<br>
+<br><span class="c-keyword">export default</span> BatmanCard;
+        </div>
+
+        <div class="code-panel" id="panel-node">
+<span class="c-keyword">const</span> express = <span class="c-fn">require</span>(<span class="c-string">'express'</span>);
+<br><span class="c-keyword">const</span> app = <span class="c-fn">express</span>();
+<br>
+<br><span class="c-comment">// Batman API Routes</span>
+<br>app.<span class="c-fn">get</span>(<span class="c-string">'/api/batman/villains'</span>, (req, res) => {
+<br>  <span class="c-keyword">const</span> villains = [
+<br>    { name: <span class="c-string">'Joker'</span>, threat: <span class="c-num">99</span>, status: <span class="c-string">'active'</span> },
+<br>    { name: <span class="c-string">'Penguin'</span>, threat: <span class="c-num">74</span>, status: <span class="c-string">'incarcerated'</span> },
+<br>    { name: <span class="c-string">'Riddler'</span>, threat: <span class="c-num">82</span>, status: <span class="c-string">'active'</span> },
+<br>    { name: <span class="c-string">'Bane'</span>, threat: <span class="c-num">95</span>, status: <span class="c-string">'unknown'</span> },
+<br>  ];
+<br>  res.<span class="c-fn">json</span>({ success: <span class="c-keyword">true</span>, data: villains });
+<br>});
+<br>
+<br>app.<span class="c-fn">get</span>(<span class="c-string">'/api/batman/arsenal'</span>, async (req, res) => {
+<br>  <span class="c-keyword">try</span> {
+<br>    <span class="c-keyword">const</span> weapons = <span class="c-keyword">await</span> db.<span class="c-fn">find</span>({ owner: <span class="c-string">'batman'</span> });
+<br>    res.<span class="c-fn">json</span>({ weapons });
+<br>  } <span class="c-keyword">catch</span>(err) {
+<br>    res.status(<span class="c-num">500</span>).<span class="c-fn">json</span>({ error: err.message });
+<br>  }
+<br>});
+<br>
+<br>app.<span class="c-fn">listen</span>(<span class="c-num">3000</span>, () => console.<span class="c-fn">log</span>(<span class="c-string">'Batcomputer online...'</span>));
+        </div>
+
+        <div class="code-panel" id="panel-bootstrap">
+<span class="c-comment">&lt;!-- Bootstrap 5 Batman Grid --&gt;</span>
+<br><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"container-fluid"</span><span class="c-tag">&gt;</span>
+<br>  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"row g-4"</span><span class="c-tag">&gt;</span>
+<br>    <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"col-12 col-md-6 col-lg-4"</span><span class="c-tag">&gt;</span>
+<br>      <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"card bg-dark border-warning"</span><span class="c-tag">&gt;</span>
+<br>        <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"card-body"</span><span class="c-tag">&gt;</span>
+<br>          <span class="c-tag">&lt;h5</span> <span class="c-attr">class</span>=<span class="c-val">"card-title text-warning"</span><span class="c-tag">&gt;</span>Joker<span class="c-tag">&lt;/h5&gt;</span>
+<br>          <span class="c-tag">&lt;span</span> <span class="c-attr">class</span>=<span class="c-val">"badge bg-danger"</span><span class="c-tag">&gt;</span>Threat Level 99<span class="c-tag">&lt;/span&gt;</span>
+<br>          <span class="c-tag">&lt;p</span> <span class="c-attr">class</span>=<span class="c-val">"card-text text-secondary mt-2"</span><span class="c-tag">&gt;</span>
+<br>            Clown Prince of Crime
+<br>          <span class="c-tag">&lt;/p&gt;</span>
+<br>          <span class="c-tag">&lt;a</span> <span class="c-attr">href</span>=<span class="c-val">"#"</span> <span class="c-attr">class</span>=<span class="c-val">"btn btn-outline-warning btn-sm"</span><span class="c-tag">&gt;</span>
+<br>            View Profile
+<br>          <span class="c-tag">&lt;/a&gt;</span>
+<br>        <span class="c-tag">&lt;/div&gt;</span>
+<br>      <span class="c-tag">&lt;/div&gt;</span>
+<br>    <span class="c-tag">&lt;/div&gt;</span>
+<br>  <span class="c-tag">&lt;/div&gt;</span>
+<br><span class="c-tag">&lt;/div&gt;</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BAT SIGNAL -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal">
+        <p class="section-eyebrow">Send the Signal</p>
+        <h2 class="contact-title">Activate the<br><span>Bat Signal</span></h2>
+        <div class="gold-line"></div>
+        <p style="color:#666;font-size:0.9rem;letter-spacing:0.1em;line-height:1.9;">
+          Gotham needs its guardian. Send your message through the encrypted Wayne Enterprises network. All communications are monitored by Alfred.
+        </p>
+      </div>
+      <div class="col-lg-6 reveal reveal-delay-1">
+        <input type="text" class="input-bat" placeholder="Your name, Commissioner?">
+        <input type="email" class="input-bat" placeholder="Encrypted channel (email)">
+        <textarea class="input-bat" rows="4" placeholder="Your message to the Dark Knight..." style="resize:vertical;"></textarea>
+        <button class="btn-bat w-100" onclick="sendSignal(this)">Activate Bat Signal</button>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div>
+        <svg viewBox="0 0 60 36" style="width:28px;margin-right:10px;vertical-align:middle;" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#f5c518" d="M30 3 C24 3 18 7.5 16.5 12 C13.5 10.5 9 11.4 6 15 C9 15 11.4 16.5 12 19.5 C7.5 19.5 3.6 22.5 3 27 C7.5 24 13.5 23.4 16.5 25.5 C18 28.5 22.5 30 30 30 C37.5 30 42 28.5 43.5 25.5 C46.5 23.4 52.5 24 57 27 C56.4 22.5 52.5 19.5 48 19.5 C48.6 16.5 51 15 54 15 C51 11.4 46.5 10.5 43.5 12 C42 7.5 36 3 30 3Z"/>
+        </svg>
+        <span class="footer-copy">© 2024 Wayne Enterprises — Gotham City. All Rights Reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Legal</a>
+        <a href="#">Arkham Records</a>
+        <a href="#">GCPD</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// CUSTOM CURSOR
+const cursor = document.getElementById('custom-cursor');
+const dot    = document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+function animCursor(){
+  cx += (mx-cx)*0.12; cy += (my-cy)*0.12;
+  cursor.style.left=cx+'px'; cursor.style.top=cy+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.style.transform='translate(-50%,-50%) scale(2)');
+  el.addEventListener('mouseleave',()=>cursor.style.transform='translate(-50%,-50%) scale(1)');
+});
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// RAIN
+function createRain(){
+  const rain = document.getElementById('rain');
+  for(let i=0;i<60;i++){
+    const d=document.createElement('div');
+    d.className='rain-drop';
+    d.style.left=Math.random()*100+'%';
+    d.style.height=(Math.random()*80+40)+'px';
+    d.style.animationDuration=(Math.random()*2+1)+'s';
+    d.style.animationDelay=Math.random()*3+'s';
+    rain.appendChild(d);
+  }
+}
+createRain();
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// CODE TABS
+function switchTab(name){
+  document.querySelectorAll('.code-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.code-panel').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+// CONTACT FORM
+function sendSignal(btn){
+  btn.textContent='Signal Activated — Alfred Notified ✓';
+  btn.style.background='var(--bat-gold)';
+  btn.style.color='#000';
+  setTimeout(()=>{ btn.textContent='Activate Bat Signal'; btn.style.background=''; btn.style.color=''; },3000);
+}
+
+// PARALLAX on hero logo
+window.addEventListener('scroll',()=>{
+  const y = window.scrollY;
+  const logo = document.querySelector('.hero-bat-logo');
+  if(logo) logo.style.transform=`translateY(${y*0.25}px)`;
+});
+</script>
+</body>
+</html>
